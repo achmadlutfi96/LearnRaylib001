@@ -13,42 +13,37 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 
 int main ()
 {
-	// Tell the window to use vsync and work on high DPI displays
-	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+	int ballX = 300;
+	int ballY = 300;
+	Color green = {20, 160, 133, 255};
 
-	// Create the window and OpenGL context
-	InitWindow(800, 600, "Hello Raylib");
+	InitWindow(600, 600, "My First raylib Game");
+	SetTargetFPS(60);
 
-	// Utility function from resource_dir.h to find the resources folder and set it as the current working directory so we can load from it
-	SearchAndSetResourceDir("resources");
-
-	// Load a texture from the resources directory
-	Texture wabbit = LoadTexture("wabbit_alpha.png");
-	
-	// game loop
-	while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
+	// Game Loop
+	while (WindowShouldClose() == false)
 	{
-		// drawing
-		BeginDrawing();
-
-		// Setup the back buffer for drawing (clear color and depth buffers)
-		ClearBackground(BLACK);
-
-		// draw some text using the default font
-		DrawText("Hello Raylib", 200,200,20,WHITE);
-
-		// draw our texture to the screen
-		DrawTexture(wabbit, 400, 200, WHITE);
+		// 1. Event Handling
+		if(IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)){
+			ballX += 3;
+		}else if(IsKeyDown(KEY_LEFT)){
+			ballX -= 3;
+		}else if(IsKeyDown(KEY_UP)) {
+			ballY -= 3;
+		}else if(IsKeyDown(KEY_DOWN)) {
+			ballY += 3;
+		}
+		// 2. Updating Positions
 		
-		// end the frame and get ready for the next one  (display frame, poll input, etc...)
+
+		// 3. Drawing
+		BeginDrawing();
+		ClearBackground(green);
+		DrawCircle(ballX, ballY, 20, WHITE);
+
 		EndDrawing();
 	}
-
-	// cleanup
-	// unload our texture so it can be cleaned up
-	UnloadTexture(wabbit);
-
-	// destroy the window and cleanup the OpenGL context
+	
 	CloseWindow();
 	return 0;
 }
